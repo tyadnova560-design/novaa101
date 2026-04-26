@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don Bosco - École Hadath Baalbek</title>
+    <meta name="description" content="Saint Jean Bosco et l'école Don Bosco à Hadath Baalbek. Éducation, valeurs salésiennes.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #ffd700;
+            --bg-light: #f8faff;
+            --white: #ffffff;
+            --text-dark: #2d3748;
+            --text-gray: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navbar - Mobile First */
+        .navbar {
+            background: rgba(30, 60, 114, 0.98);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 300px;
+            height: 100vh;
+            background: var(--primary);
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding-top: 80px;
+            transition: 0.4s;
+        }
+
+        .nav-menu.active {
+            right: 0;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            padding: 1rem 2rem;
+            width: 100%;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(30,60,114,0.9), rgba(42,82,152,0.9));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 120px 1.5rem 2rem;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            max-width: 90%;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(255,215,0,0.4);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255,215,0,0.6);
+        }
+
+        /* Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+            }
+        }
+
+        .text-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .text-content p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Image Card */
+        .img-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .img-card {
+                height: 300px;
+            }
+        }
+
+        .img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .img-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            color: white;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .img-card:hover .img-overlay {
+            opacity: 1;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--accent);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .feature-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        /* Stats */
+        .stats {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Conclusion */
+        .conclusion {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 4rem 1.5rem;
+        }
+
+        .conclusion h2 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            margin-bottom: 1.5rem;
+        }
+/* Footer */
+footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 3rem 2rem;
+        }
+
+        .social-links {
+            margin: 2.5rem 0;
+        }
+
+        .social-links a {
+            color: #f12323;
+            font-size: 2rem;
+            margin: 0 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+        
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                 Don Bosco
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#saint-bosco" class="nav-link">Saint Bosco</a></li>
+                <li><a href="#salesiens" class="nav-link">École Hadath Baalbek</a></li>
+                <li><a href="#mission" class="nav-link">Mission</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Saint Jean Bosco</h1>
+        <p>L'éducateur des jeunes • Fondateur des Salésiens</p>
+        <a href="#saint-bosco" class="cta-btn">Découvrir</a>
+    </section>
+
+    <!-- Saint Bosco -->
+    <section id="saint-bosco" class="section">
+        <div class="container">
+            <h2 class="section-title">Saint Jean Bosco</h2>
+            
+            <div class="content-grid">
+                <div class="text-content">
+                    <h3><i class="fas fa-child"></i> Sa vie</h3>
+                    <p>Jean Bosco est né le 16 août 1815 en Italie, dans une famille pauvre. Dès son jeune âge, il a montré une grande sensibilité envers les enfants abandonnés et les jeunes en difficulté. Après la mort de son père, sa mère, Marguerite Occhiena, a joué un rôle essentiel dans son éducation.
+Il devient prêtre en 1841 et commence à travailler avec les jeunes pauvres de Turin, une ville marquée par la pauvreté et les problèmes sociaux à l’époque de la révolution industrielle. Il fonde des oratoires, des écoles et des ateliers pour leur offrir éducation, travail et encadrement moral.
+Il meurt le 31 janvier 1888. Plus tard, il est canonisé en 1934 par le pape Pie XI.<h3>Ses œuvres principales : </h3></p>
+                </div>
+                <div class="img-card">
+                    <img src="image1.jpeg" alt="Don Bosco">
+                    <div class="img-overlay">
+                        <h4>Don Bosco</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <h4>Système Préventif</h4>
+                    <p>Don Bosco a créé le système préventif, une méthode éducative basée sur trois principes : la raison, la religion et l’affection. Elle favorise le dialogue, les valeurs morales et une relation de confiance entre l’éducateur et l’élève.
+Contrairement aux méthodes punitives, elle vise à prévenir les erreurs plutôt qu’à les sanctionner.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h4> Les Salésiens</h4>
+                    <p>Il fonde la congrégation des Salésiens de Don Bosco, dédiée à l’éducation des jeunes, surtout les plus pauvres. Aujourd’hui, cette organisation est présente dans le monde entier et continue son travail éducatif et social.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-school"></i></div>
+                    <h4>Les écoles et la formation</h4>
+                    <p>Don Bosco a créé de nombreuses écoles et centres de formation professionnelle. Son objectif était de préparer les jeunes à la vie avec des compétences pratiques et une bonne éducation morale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <h1 style="font-size: 2.2rem;">Citations de Don Bosco</h1>
+            <div class="stats-grid">
+                <div class="stat">
+                    <h3>1</h3>
+                
+                   <p>L’éducation est une affaire de cœur.</p>
+                </div>
+                <div class="stat">
+                    <h3>2</h3>
+                    <p>Il ne suffit pas d’aimer les jeunes, il faut qu’ils se sentent aimés.</p>
+                </div>
+                <div class="stat">
+                    <h3>3</h3>
+                    <p>Faites tout par amour, rien par force.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Salésiens & École -->
+    <section id="salesiens" class="section">
+        <div class="container">
+            <h2 class="section-title">Salésiens de Don Bosco</h2>
+            
+            <div class="content-grid">
+                <div class="img-card">
+                    <img src="image2.jpeg" alt="Don Bosco prêtre">
+                    <div class="img-overlay">
+                        <h4>École Hadath Baalbek</h4>
+                    </div>
+                </div>
+                <div class="text-content">
+                    <h3 id="ecole"><i class="fas fa-university"></i> École Hadath Baalbek</h3>
+                    <p>École Don Bosco Hadath Baalbek n’est pas simplement une école, mais une véritable communauté éducative inspirée des valeurs de Don Bosco.</p>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+                    <h4>L'éducation</h4>
+                    <p>À l’école de Don Bosco , l’éducation est de qualité et vise le développement complet de l’élève. Les enseignants accompagnent les élèves dans leurs apprentissages dans un climat de confiance et d’encouragement.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                    <h4>Les valeurs</h4>
+                    <p>L’école repose sur des valeurs essentielles comme le respect, la solidarité et la responsabilité. Elles créent un esprit de famille et encouragent les élèves à adopter un bon comportement au quotidien.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Protection et encadrement</h4>
+                    <p>L’école assure la protection des élèves contre les dangers grâce à un encadrement constant. Elle les aide à faire de bons choix et à évoluer dans un environnement sûr et positif.</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="mission" class="conclusion">
+        <div class="container">
+            <div class="img-card" style="max-width: 500px; margin: 0 auto 2rem; height: 200px;">
+                <img src="image3.jpeg" alt="Étudiants">
+                <div class="img-overlay">
+                    <h4>Génération future</h4>
+                </div>
+            </div>
+            <h2>Plus qu'une école</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem;">
+                Cette institution n’est pas seulement un lieu d’apprentissage, mais un espace de formation humaine complète. Elle aide les jeunes à devenir des personnes responsables, confiantes et prêtes à affronter la vie.
+            </p>
+           
+        </div>
+    </section>
+<!-- Footer -->
+<footer id="contact">
+    <div class="container">
+        <h2>Contactez-nous</h2>
+        <p>Saint Bosco Life | Continuons l'œuvre de Don Bosco pour la jeunesse</p>
+        <div class="social-links">
+            <a href="https://www.facebook.com/profile.php?id=100057577835058"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/ecoledonbosco?igsh=cWhmeHlxMnBhc2R4"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/28331051"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>&copy; 2026 Saint Bosco Life. Fait avec ❤️ pour Don Bosco.</p>
+    </div>
+</footer>
+  
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(30, 60, 114, 0.99)';
+            } else {
+                navbar.style.background = 'rgba(30, 60, 114, 0.98)';
+            }
+        });
+    </script>
+
+</body><link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://novaa1010101.app.n8n.cloud/webhook/d2c05d93-4e43-4327-aaf3-25a44fb9b6c4/chat',
+	
+       defaultLanguage: 'fr',
+	   initialMessages: [
+		'Hi there! 👋',
+		'My name is ChatBosco. How can I assist you today?'
+	],
+	i18n: {
+		fr: {
+			title: 'Hi there! 👋',
+			subtitle: "Start a chat.",
+			footer: '',
+			getStarted: 'New Conversation',
+			inputPlaceholder: 'Type your question..',
+		},
+	},
+	enableStreaming: false,
+});
+</script>
+</html>
